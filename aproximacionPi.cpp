@@ -2,15 +2,16 @@
 using namespace std;
 
 void monteCarlo(){
-cout << "---Metodo de Monte Carlo---" << endl;
+    cout << "---Metodo de Monte Carlo---" << endl;
+
 }
 
 void serieLeibniz(){
-cout << "---Serie de Leibniz---" << endl;
+    cout << "---Serie de Leibniz---" << endl;
 }
 
 void serieNilakantha (){
-cout << "---Serie de Nilakantha---" << endl;
+    cout << "---Serie de Nilakantha---" << endl;
 }
 
 main (){
