@@ -56,6 +56,51 @@ void rangoPrimos(){
             cout << i << endl;
         }
     }
+    cout << " " << endl;
+}
+
+void primosGemelos(){
+    cout << "---Primos gemelos---" << endl;
+    cout << "Inserte un numero: " << endl;
+    int N, k;
+    cin >> N;
+    cout << "Los numeros primos gemelos entre 1 y " << N << " son: " << endl;
+    for (int i = 2; i <= N-2; i++){
+        bool esPrimo = true;
+        bool kesPrimo = true;
+
+        if (i <= 1){ // Aqui vamos a verificar si N es primo
+            esPrimo = false; // Los numeros menores o iguales a 1 no son primos
+        } else if (i % 6 != 1 && i % 6 != 5){
+            esPrimo = false; // Los numeros que no cumplen con la forma 6k±1 no son primos
+        } else {
+            for (int j = 2; j <= i/2; j++){ // Verificar divisores desde 2 hasta la mitad del numero
+                if (i % j == 0){
+                    esPrimo = false;
+                    break;
+                }
+            }
+        }
+        if (esPrimo){ // Aqui vamos a verificar si N-2 es primo
+            k = i-2;
+            if (k <= 1){
+            kesPrimo = false; // Los numeros menores o iguales a 1 no son primos
+        } else if (k % 6 != 1 && k % 6 != 5){
+            kesPrimo = false; // Los numeros que no cumplen con la forma 6k±1 no son primos
+        } else {
+            for (int j = 2; j <= k/2; j++){ // Verificar divisores desde 2 hasta la mitad del numero
+                if (k % j == 0){
+                    kesPrimo = false;
+                    break;
+                }
+            }
+        }
+        }
+        if (esPrimo && kesPrimo){
+            cout << k << " y " << i << endl;
+        }   
+    }
+    cout << " " << endl;
 }
 
 int main (){
@@ -66,6 +111,7 @@ int main (){
         cout << "Seleccione una opcion para continuar: " << endl;
         cout << "1. Detector de numeros primos" << endl;
         cout << "2. Numeros primos en un rango" << endl;
+        cout << "3. Numeros primos gemelos" << endl;
         cout << "0. Salir" << endl;
         cin >> selector;
         cout << " " << endl;
@@ -81,6 +127,9 @@ int main (){
                 break;
             case 2:
                 rangoPrimos();
+                break;
+            case 3:
+                primosGemelos();
                 break;
             default:
                 cout << "Opcion invalida. Por favor, seleccione una opcion valida." << endl;
