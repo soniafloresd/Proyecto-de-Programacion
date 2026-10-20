@@ -1,0 +1,95 @@
+#include <iostream>
+using namespace std;
+
+
+void detectorPrimos(){
+    cout << "---Detector de numeros primos---" << endl;
+    int numero;
+    cout << "Ingrese un numero: ";
+    cin >> numero;
+
+    bool esPrimo = true;
+
+    if (numero <= 1) {
+        esPrimo = false; // Los numeros menores o iguales a 1 no son primos
+    }else if (numero % 6 != 1 && numero % 6 != 5) {
+        esPrimo = false; // Los numeros que no cumplen con la forma 6k±1 no son primos
+    }else {
+        for (int i = 2; i <= numero / 2; ++i) { // Verificar divisores desde 2 hasta la mitad del numero
+            if (numero % i == 0) {
+                esPrimo = false;
+                break;
+            }
+        }
+    }
+
+    if (esPrimo == true) {
+        cout << numero << " es un numero primo." << endl;
+    } else {
+        cout << numero << " no es un numero primo." << endl;
+    }
+    cout << " " << endl;
+}
+
+void rangoPrimos(){
+    cout << "---Rango de numeros primos---" << endl;
+    int N;
+    cout << "Ingrese un numero: ";
+    cin >> N;
+    cout << "Los numeros primos entre 1 y " << N << " son: " << endl;
+    for (int i = 2; i <= N; i++){
+        bool esPrimo = true;
+
+        if (i <= 1){
+            esPrimo = false; // Los numeros menores o iguales a 1 no son primos
+        } else if (i % 6 != 1 && i % 6 != 5){
+            esPrimo = false; // Los numeros que no cumplen con la forma 6k±1 no son primos
+        } else {
+            for (int j = 2; j <= i/2; j++){ // Verificar divisores desde 2 hasta la mitad del numero
+                if (i % j == 0){
+                    esPrimo = false;
+                    break;
+                }
+            }
+        }
+        if (esPrimo){
+            cout << i << endl;
+        }
+    }
+}
+
+int main (){
+    do {
+        int selector;
+        bool salir = false;
+        cout << "---Bienvenido al laboratorio de numeros primos---" << endl;
+        cout << "Seleccione una opcion para continuar: " << endl;
+        cout << "1. Detector de numeros primos" << endl;
+        cout << "2. Numeros primos en un rango" << endl;
+        cout << "0. Salir" << endl;
+        cin >> selector;
+        cout << " " << endl;
+
+        switch (selector)
+        {
+            case 0:
+                salir = true;
+                cout << "Saliendo del programa..." << endl;
+                break;
+            case 1:
+                detectorPrimos();
+                break;
+            case 2:
+                rangoPrimos();
+                break;
+            default:
+                cout << "Opcion invalida. Por favor, seleccione una opcion valida." << endl;
+                break;
+        }
+        if (salir) {
+            break; // Salir del bucle si se selecciona la opción de salir
+        }
+    }
+    while (true);
+    return 0;
+}
