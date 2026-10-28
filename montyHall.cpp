@@ -3,18 +3,16 @@
 #include <ctime>
 using namespace std;
 
-string modoManual(){
-    int eleccion;
+void modoManual(){
     srand(time(0));
     int premio = rand() % 3 + 1;
 
     cout << premio << endl;
 
-    cout << " "; 
+    cout << "";
 }
 
-string modoAutomatico(){
-    int eleccion;
+void modoAutomatico(){
     srand(time(0));
     int premio = rand() % 3 + 1;
 
