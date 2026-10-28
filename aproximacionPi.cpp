@@ -77,7 +77,7 @@ string serieLeibniz(){
     }
     double slp = 100 - ((error / pi) * 100);
     cout << "Pi aproximado es: " << aproxpi << endl;
-    cout << "Su precision es: " << slp << endl;
+    cout << "Su precision es: " << slp << "%" << endl;
     cout << (" ") << endl;
     string nuevo = "Serie de Leibniz -- pi: " + std::to_string(aproxpi) + " precision: " + std::to_string(slp) + "%"; 
     return nuevo;
