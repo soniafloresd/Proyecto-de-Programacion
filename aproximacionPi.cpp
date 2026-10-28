@@ -4,7 +4,7 @@
 #include <string>
 using namespace std;
 
-float monteCarlo(){
+string monteCarlo(){
     cout << "---Metodo de Monte Carlo---" << endl;
     int i, k;
     double x, y, N, s, aproxpi, sumapi;
@@ -48,11 +48,12 @@ float monteCarlo(){
     double mcp = 100 - ((error / pi) * 100);
     cout << "Su precision es del " << mcp << "%." << endl;
     cout << " " << endl;
-    return mcp;
+    string nuevo = "Monte Carlo -- pi: " + std::to_string(piprom) + " precision: " + std::to_string(mcp) + "%";
+    return nuevo;
     }
 
 
-float serieLeibniz(){
+string serieLeibniz(){
     cout << "---Serie de Leibniz---" << endl;
     int n, N, j;
     float sumapi, m, aproxpi, k;
@@ -70,21 +71,35 @@ float serieLeibniz(){
         sumapi = sumapi + m;
     }
     aproxpi = 4 * sumapi;
-    cout << aproxpi  << endl;
+    double error = pi - aproxpi;
+    if (error < 0){
+        error = -error;
+    }
+    double slp = 100 - ((error / pi) * 100);
+    cout << "Pi aproximado es: " << aproxpi << endl;
+    cout << "Su precision es: " << slp << endl;
     cout << (" ") << endl;
-
-
+    string nuevo = "Serie de Leibniz -- pi: " + std::to_string(aproxpi) + " precision: " + std::to_string(slp) + "%"; 
+    return nuevo;
 }
 
 void serieNilakantha (){
     cout << "---Serie de Nilakantha---" << endl;
 }
 
+string historial(string nuevo, string h){
+    h = h + "\n" + nuevo;
+    cout << h;
+    cout << " " << endl << " " << endl;
+    return h;
+}
+
 main (){
+    string h = "Historial: ";
     do {
         int selector;
-        string historial = "Historial: ";
         bool salir = false;
+        string nuevo;
         cout << "---Bienvenido al experimento de la aproximacion de Pi---" << endl;
         cout << "Seleccione un metodo para continuar: " << endl;
         cout << "1. Metodo de Monte Carlo" << endl;
@@ -101,11 +116,12 @@ main (){
                 cout << "Saliendo del programa..." << endl;
                 break;
             case 1:
-                monteCarlo();
-                historial = historial;
+                nuevo = monteCarlo();
+                h = historial(nuevo, h);
                 break;
             case 2:
-                serieLeibniz();
+                nuevo = serieLeibniz();
+                h = historial(nuevo, h);
                 break;
             case 3:
                 serieNilakantha();
