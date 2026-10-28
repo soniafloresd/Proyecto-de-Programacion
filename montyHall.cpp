@@ -2,6 +2,7 @@
 #include <cstdlib>
 #include <ctime>
 using namespace std;
+int fmuestra(int muestra, int eleccion, int premio);
 
 void modoManual(){
     int eleccion;
@@ -12,62 +13,7 @@ void modoManual(){
     cout << "Seleccione una puerta (1 - 3): ";
     cin >> eleccion;
     int muestra = rand() % 3 + 1;
-    cout << "muestra: " << muestra << endl;
-    if (muestra != eleccion && muestra != premio){
-        muestra = muestra;
-    } else if(muestra == eleccion && muestra != premio){ 
-        switch(premio){
-            case 1:
-            if (muestra == 2){
-                muestra = muestra + 1;
-            } else{
-                muestra = muestra - 1;
-            }
-            break;
-
-            case 2: 
-            if (muestra == 1){
-                muestra = muestra + 2;
-            } else {
-                muestra = muestra - 2;
-            }
-            break;
-
-            case 3:
-            if (muestra == 1){
-                muestra = muestra + 1;
-            } else {
-                muestra = muestra - 1;
-            }
-            break;
-        }
-    } else {
-        switch(eleccion){
-            case 1:
-            if (muestra == 2){
-                muestra = muestra + 1;
-            } else{
-                muestra = muestra - 1;
-            }
-            break;
-
-            case 2: 
-            if (muestra == 1){
-                muestra = muestra + 2;
-            } else {
-                muestra = muestra - 2;
-            }
-            break;
-
-            case 3:
-            if (muestra == 1){
-                muestra = muestra + 1;
-            } else {
-                muestra = muestra - 1;
-            }
-            break;
-            }
-        }
+    muestra = fmuestra(muestra, eleccion, premio);
     cout << "Una de las puertas que no contiene el premio es: " << muestra << endl;
     cout << "Desea cambiar su eleccion? (S/N)";
     cin >> cambio;
@@ -84,10 +30,46 @@ void modoManual(){
 }
 
 void modoAutomatico(){
-    srand(time(0));
-    int premio = rand() % 3 + 1;
+    int N, i, strat;
+    float g = 0;
+    float p = 0;
+    cout << "Inserte el numero de partidas que desea simular: " ;
+    cin >> N;
+    cout << "Que estrategia desea utilizar? " << endl;
+    cout << "1. Conservar la puerta seleccionada" << endl;
+    cout << "2. Cambiar a la unica puerta restante" << endl;
+    cin >> strat;
 
-    cout << premio << endl;
+    for (i=1; i<=N; i++){
+        srand(time(0));
+        int premio = rand() % 3 + 1;
+        int eleccion = rand() % 3 + 1;
+        int muestra = rand() % 3 + 1;
+        muestra = fmuestra(muestra, eleccion, premio);
+        if (strat == 1){
+            if (eleccion == premio){
+                g += 1;
+            } else{
+                p += 1;
+            }
+        } else if(strat == 2){
+            if (eleccion == premio){
+                p += 1;
+            } else{
+                g += 1;
+            }  
+        }
+        cout << "Numero total de partidas: " << N << endl;
+        cout << "Numero de victorias: " << g << endl;
+        cout << "Numero de derrotas: " << p << endl;
+
+        double pganar = (g/N) * 100;
+        double pperder = (p/N) * 100;
+        cout << "Probabilidad de ganar: " << pganar << "%" << endl;
+        cout << "Probabilidad de perder: " << pperder << "%" << endl;
+
+    }
+    
 
     cout << " ";
    
@@ -129,3 +111,80 @@ int main(){
    return 0;
 }
 
+int fmuestra(int muestra, int eleccion, int premio){
+    if (muestra != eleccion && muestra != premio){
+        muestra = muestra;
+    } else if(muestra == eleccion && muestra != premio){ 
+        switch(premio){
+            case 1:
+            if (muestra == 2){
+                muestra = muestra + 1;
+            } else{
+                muestra = muestra - 1;
+            }
+            break;
+
+            case 2: 
+            if (muestra == 1){
+                muestra = muestra + 2;
+            } else {
+                muestra = muestra - 2;
+            }
+            break;
+
+            case 3:
+            if (muestra == 1){
+                muestra = muestra + 1;
+            } else {
+                muestra = muestra - 1;
+            }
+            break;
+        }
+    } else if (muestra =! eleccion && muestra == premio){
+        switch(eleccion){
+            case 1:
+            if (muestra == 2){
+                muestra = muestra + 1;
+            } else{
+                muestra = muestra - 1;
+            }
+            break;
+
+            case 2: 
+            if (muestra == 1){
+                muestra = muestra + 2;
+            } else {
+                muestra = muestra - 2;
+            }
+            break;
+
+            case 3:
+            if (muestra == 1){
+                muestra = muestra + 1;
+            } else {
+                muestra = muestra - 1;
+            }
+            break;
+            }
+        } else if (muestra == eleccion && muestra == premio){
+            if (muestra == 1){
+                srand(time(0));
+                int suma = rand() % 2 + 1;
+                muestra = muestra + suma;
+            } else if (muestra == 2){
+                srand(time(0));
+                int suma = rand() % 2 + 1;
+                if (suma == 1){
+                    muestra = muestra - 1;
+                } else if (suma == 2){
+                    muestra = muestra + 2;
+                }
+            } else {
+                srand(time(0));
+                int suma = rand() % 2 + 1;
+                muestra = muestra - suma;
+                }
+            }
+
+        return muestra;
+}
