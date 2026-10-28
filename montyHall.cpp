@@ -140,7 +140,7 @@ int fmuestra(int muestra, int eleccion, int premio){
             }
             break;
         }
-    } else if (muestra =! eleccion && muestra == premio){
+    } else if (muestra != eleccion && muestra == premio){
         switch(eleccion){
             case 1:
             if (muestra == 2){
