@@ -3,26 +3,98 @@
 #include <ctime>
 using namespace std;
 
-string modoManual(){
+void modoManual(){
+    int eleccion;
+    char cambio;
     srand(time(0));
     int premio = rand() % 3 + 1;
+    cout << "premio: " << premio << endl;
+    cout << "Seleccione una puerta (1 - 3): ";
+    cin >> eleccion;
+    int muestra = rand() % 3 + 1;
+    cout << "muestra: " << muestra << endl;
+    if (muestra != eleccion && muestra != premio){
+        muestra = muestra;
+    } else if(muestra == eleccion && muestra != premio){ 
+        switch(premio){
+            case 1:
+            if (muestra == 2){
+                muestra = muestra + 1;
+            } else{
+                muestra = muestra - 1;
+            }
+            break;
 
-    cout << premio << endl;
+            case 2: 
+            if (muestra == 1){
+                muestra = muestra + 2;
+            } else {
+                muestra = muestra - 2;
+            }
+            break;
 
-    cout << " ";
+            case 3:
+            if (muestra == 1){
+                muestra = muestra + 1;
+            } else {
+                muestra = muestra - 1;
+            }
+            break;
+        }
+    } else {
+        switch(eleccion){
+            case 1:
+            if (muestra == 2){
+                muestra = muestra + 1;
+            } else{
+                muestra = muestra - 1;
+            }
+            break;
+
+            case 2: 
+            if (muestra == 1){
+                muestra = muestra + 2;
+            } else {
+                muestra = muestra - 2;
+            }
+            break;
+
+            case 3:
+            if (muestra == 1){
+                muestra = muestra + 1;
+            } else {
+                muestra = muestra - 1;
+            }
+            break;
+            }
+        }
+    cout << "Una de las puertas que no contiene el premio es: " << muestra << endl;
+    cout << "Desea cambiar su eleccion? (S/N)";
+    cin >> cambio;
+    if (cambio == 'S'){
+        cout << "Que puerta deseas seleccionar? " ;
+        cin >> eleccion;
+    }
+    if (eleccion == premio){
+        cout << "Ganaste! Felicidades por tus 100M de pesos" << endl;
+    } else {
+        cout << "Perdiste :(" << endl;
+    }
+  cout << " " << endl;
 }
 
-string modoAutomatico(){
+void modoAutomatico(){
     srand(time(0));
     int premio = rand() % 3 + 1;
 
     cout << premio << endl;
 
     cout << " ";
+   
 }
 
 int main(){
-   int modo;
+   int modo = 0;
    
    do
    {
@@ -53,7 +125,7 @@ int main(){
         break;
     }
 
-   } while (modo!=3);
+   } while (modo != 3);
    return 0;
 }
 
