@@ -94,7 +94,7 @@ string historial(string nuevo, string h){
     return h;
 }
 
-main (){
+int main (){
     string h = "Historial: ";
     do {
         int selector;
