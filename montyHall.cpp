@@ -3,7 +3,17 @@
 #include <ctime>
 using namespace std;
 
-string modoManual (){
+string modoManual(){
+    int eleccion;
+    srand(time(0));
+    int premio = rand() % 3 + 1;
+
+    cout << premio << endl;
+
+    cout << " "; 
+}
+
+string modoAutomatico(){
     int eleccion;
     srand(time(0));
     int premio = rand() % 3 + 1;
@@ -13,17 +23,7 @@ string modoManual (){
     cout << " ";
 }
 
-string modoAutomatico (){
-    int eleccion;
-    srand(time(0));
-    int premio = rand() % 3 + 1;
-
-    cout << premio << endl;
-
-    cout << " ";
-}
-
-string montyHall (){
+int main(){
    int modo;
    
    do
@@ -56,6 +56,6 @@ string montyHall (){
     }
 
    } while (modo!=3);
-
+   return 0;
 }
 
