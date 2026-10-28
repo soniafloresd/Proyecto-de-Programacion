@@ -3,24 +3,34 @@
 #include <ctime>
 using namespace std;
 
-void modoManual (){
+string modoManual (){
     int eleccion;
     srand(time(0));
     int premio = rand() % 3 + 1;
 
     cout << premio << endl;
 
-    cout << ""
+    cout << " ";
 }
 
-void montyHall (){
+string modoAutomatico (){
+    int eleccion;
+    srand(time(0));
+    int premio = rand() % 3 + 1;
+
+    cout << premio << endl;
+
+    cout << " ";
+}
+
+string montyHall (){
    int modo;
    
    do
    {
     cout << "---Problema de Monty Hall---" << endl;
     cout << "---Modos---" << endl;
-    cout << "1: Modo manuel" << endl;
+    cout << "1: Modo manual" << endl;
     cout << "2: Modo automatico" << endl;
     cout << "3: Salir" << endl;
     cout << "Seleccione el modo de juego: ";
@@ -37,10 +47,11 @@ void montyHall (){
         break;
     
     case 3:
-        
+        cout << "Saliendo del programa...";
+        break;
 
     default:
-    
+        cout << "Opcion no valida. Inserte una opcion valida: " << endl;
         break;
     }
 
