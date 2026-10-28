@@ -30,9 +30,10 @@ void modoManual(){
 }
 
 void modoAutomatico(){
-    int N, i, strat;
-    float g = 0;
-    float p = 0;
+    int i, strat;
+    double g = 0;
+    double p = 0;
+    double N;
     cout << "Inserte el numero de partidas que desea simular: " ;
     cin >> N;
     cout << "Que estrategia desea utilizar? " << endl;
@@ -40,12 +41,10 @@ void modoAutomatico(){
     cout << "2. Cambiar a la unica puerta restante" << endl;
     cin >> strat;
 
+    srand(time(0));
     for (i=1; i<=N; i++){
-        srand(time(0));
         int premio = rand() % 3 + 1;
         int eleccion = rand() % 3 + 1;
-        int muestra = rand() % 3 + 1;
-        muestra = fmuestra(muestra, eleccion, premio);
         if (strat == 1){
             if (eleccion == premio){
                 g += 1;
@@ -59,18 +58,15 @@ void modoAutomatico(){
                 g += 1;
             }  
         }
-        cout << "Numero total de partidas: " << N << endl;
-        cout << "Numero de victorias: " << g << endl;
-        cout << "Numero de derrotas: " << p << endl;
-
-        double pganar = (g/N) * 100;
-        double pperder = (p/N) * 100;
-        cout << "Probabilidad de ganar: " << pganar << "%" << endl;
-        cout << "Probabilidad de perder: " << pperder << "%" << endl;
-
     }
-    
+    cout << "Numero total de partidas: " << N << endl;
+    cout << "Numero de victorias: " << g << endl;
+    cout << "Numero de derrotas: " << p << endl;
 
+    double pganar = (g/N) * 100;
+    double pperder = (p/N) * 100;
+    cout << "Probabilidad de ganar: " << pganar << "%" << endl;
+    cout << "Probabilidad de perder: " << pperder << "%" << endl;
     cout << " ";
    
 }
@@ -140,7 +136,7 @@ int fmuestra(int muestra, int eleccion, int premio){
             }
             break;
         }
-    } else if (muestra =! eleccion && muestra == premio){
+    } else if (muestra != eleccion && muestra == premio){
         switch(eleccion){
             case 1:
             if (muestra == 2){
@@ -177,7 +173,7 @@ int fmuestra(int muestra, int eleccion, int premio){
                 if (suma == 1){
                     muestra = muestra - 1;
                 } else if (suma == 2){
-                    muestra = muestra + 2;
+                    muestra = muestra + 1;
                 }
             } else {
                 srand(time(0));
