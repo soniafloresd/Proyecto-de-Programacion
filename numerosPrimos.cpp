@@ -6,7 +6,7 @@ string rangoPrimos();
 string primosGemelos();
 
 
-int mainprimos (){
+string mainprimos (){
     string nuevo, h;
     h = "Historial de numeros primos: ";
     do {
@@ -48,7 +48,7 @@ int mainprimos (){
         }
     }
     while (true);
-    return 0;
+    return h;
 }
 
 string detectorPrimos(){
