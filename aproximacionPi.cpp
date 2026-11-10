@@ -8,7 +8,7 @@ string serieLeibniz();
 string historial(string nuevo, string h);
 string serieNilakantha();
 
-int main (){
+int mainaproxpi (){
     string h = "Historial aproximacion Pi: ";
     do {
         int selector;
