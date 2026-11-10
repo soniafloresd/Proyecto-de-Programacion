@@ -4,11 +4,14 @@
 #include "montyHall.cpp"
 #include "numerosPrimos.cpp"
 using namespace std;
+string historialmain(string nuevo, string h);
 
 
 int main(){
     int selector;
+    string nuevo, h;
     bool salir = false;
+    h = "\n HISTORIAL: ";
 
     do
     {
@@ -31,15 +34,18 @@ int main(){
                 break;
             case 1:
                 cout << "Experimento 1: Aproximacion del numero PI" << endl;
-                mainaproxpi();
+                nuevo = mainaproxpi();
+                h = historialmain(nuevo, h);
                 break;
             case 2:
                 cout << "Experimento 2: Laboratorio de Numeros Primos" << endl;
-                mainprimos();
+                nuevo = mainprimos();
+                h = historialmain(nuevo, h);
                 break;
             case 3: 
                 cout << "Experimento 3: Simulacion del problema de Monty Hall" << endl;
-                mainmh();
+                nuevo = mainmh();
+                h = historialmain(nuevo, h);
                 break;
             default:
                 cout << "Opcion invalida. Por favor, seleccione una opcion valida." << endl;
@@ -48,4 +54,11 @@ int main(){
     } while (selector != 0);
 
     return 0;
+}
+
+string historialmain(string nuevo, string h){
+    h = h + "\n \n" + nuevo;
+    cout << h;
+    cout << " " << endl << " " << endl;
+    return h;
 }
