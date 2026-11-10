@@ -3,14 +3,14 @@
 #include <ctime>
 using namespace std;
 int fmuestra(int muestra, int eleccion, int premio);
-string historial(string nuevo, string h);
+string historial1(string nuevo, string h);
 string modoManual();
 string modoAutomatico();
 
 
-int main(){
+int mainmh(){
    int modo = 0;
-   string h = "Historial: ";
+   string h = "Historial Monty Hall: ";
    string nuevo; 
    
    do
@@ -27,12 +27,12 @@ int main(){
     {
     case 1:
         nuevo = modoManual();
-        h = historial(nuevo, h);
+        h = historial1(nuevo, h);
         break;
     
     case 2:
         nuevo = modoAutomatico();
-        h = historial(nuevo, h);
+        h = historial1(nuevo, h);
         break;
     
     case 3:
@@ -53,7 +53,7 @@ string modoManual(){
     string elecstr = "";
     string result = "";
     int eleccion;
-    char cambio, comp;
+    char cambio;
     srand(time(0));
     int premio = rand() % 3 + 1;
     cout << "premio: " << premio << endl;
@@ -270,7 +270,7 @@ int fmuestra(int muestra, int eleccion, int premio){
         return muestra;
 }
 
-string historial(string nuevo, string h){
+string historial1(string nuevo, string h){
     h = h + "\n" + nuevo;
     cout << h;
     cout << " " << endl << " " << endl;
