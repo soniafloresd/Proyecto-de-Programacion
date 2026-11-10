@@ -1,12 +1,12 @@
 #include <iostream>
 using namespace std;
-string historial(string nuevo, string h);
+string historial2(string nuevo, string h);
 string detectorPrimos();
 string rangoPrimos();
 string primosGemelos();
 
 
-int main (){
+int mainprimos (){
     string nuevo, h;
     h = "Historial de numeros primos: ";
     do {
@@ -29,15 +29,15 @@ int main (){
                 break;
             case 1:
                 nuevo = detectorPrimos();
-                h = historial(nuevo, h);
+                h = historial2(nuevo, h);
                 break;
             case 2:
                 nuevo = rangoPrimos();
-                h = historial(nuevo, h);
+                h = historial2(nuevo, h);
                 break;
             case 3:
                 nuevo = primosGemelos();
-                h = historial(nuevo, h);
+                h = historial2(nuevo, h);
                 break;
             default:
                 cout << "Opcion invalida. Por favor, seleccione una opcion valida." << endl;
@@ -167,7 +167,7 @@ string primosGemelos(){
     return result;
 }
 
-string historial(string nuevo, string h){
+string historial2(string nuevo, string h){
     h = h + "\n" + nuevo;
     cout << h;
     cout << " " << endl << " " << endl;
