@@ -8,7 +8,7 @@ string modoManual();
 string modoAutomatico();
 
 
-int mainmh(){
+string mainmh(){
    int modo = 0;
    string h = "Historial Monty Hall: ";
    string nuevo; 
@@ -45,7 +45,7 @@ int mainmh(){
     }
 
    } while (modo != 3);
-   return 0;
+   return h;
 }
 
 string modoManual(){
@@ -65,7 +65,7 @@ string modoManual(){
     cout << "Desea cambiar su eleccion? (S/N)";
     cin >> cambio;
     if (cambio == 'S'){
-        elecstr = "Se cambió la puerta y ";
+        elecstr = "Se cambio la puerta y ";
         if (eleccion != premio){
             eleccion = premio;
         } else if (eleccion == premio){
