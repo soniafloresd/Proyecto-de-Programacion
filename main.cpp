@@ -11,7 +11,7 @@ int main(){
     int selector;
     string nuevo, h;
     bool salir = false;
-    h = "\n HISTORIAL: ";
+    h = "\nHISTORIAL: ";
 
     do
     {
