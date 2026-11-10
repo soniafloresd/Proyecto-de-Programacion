@@ -1,4 +1,8 @@
 #include <iostream>
+#include <string>
+#include "aproximacionPi.cpp"
+#include "montyHall.cpp"
+#include "numerosPrimos.cpp"
 using namespace std;
 
 
@@ -23,15 +27,19 @@ int main(){
             case 0:
                 salir = true;
                 cout << "Saliendo del programa..." << endl;
+                
                 break;
             case 1:
                 cout << "Experimento 1: Aproximacion del numero PI" << endl;
+                mainaproxpi();
                 break;
             case 2:
                 cout << "Experimento 2: Laboratorio de Numeros Primos" << endl;
+                mainprimos();
                 break;
             case 3: 
                 cout << "Experimento 3: Simulacion del problema de Monty Hall" << endl;
+                mainmh();
                 break;
             default:
                 cout << "Opcion invalida. Por favor, seleccione una opcion valida." << endl;
