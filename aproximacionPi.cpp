@@ -3,6 +3,56 @@
 #include <cstdlib>
 #include <string>
 using namespace std;
+string monteCarlo();
+string serieLeibniz();
+string historial(string nuevo, string h);
+string serieNilakantha();
+
+int main (){
+    string h = "Historial aproximacion Pi: ";
+    do {
+        int selector;
+        bool salir = false;
+        string nuevo;
+        cout << "---Bienvenido al experimento de la aproximacion de Pi---" << endl;
+        cout << "Seleccione un metodo para continuar: " << endl;
+        cout << "1. Metodo de Monte Carlo" << endl;
+        cout << "2. Serie de Leibniz" << endl;
+        cout << "3. Serie de Nilakantha" << endl;
+        cout << "0. Salir" << endl;
+        cin >> selector;
+        cout << " " << endl;
+
+        switch (selector)
+        {
+            case 0:
+                salir = true;
+                cout << "Saliendo del programa..." << endl;
+                break;
+            case 1:
+                nuevo = monteCarlo();
+                h = historial(nuevo, h);
+                break;
+            case 2:
+                nuevo = serieLeibniz();
+                h = historial(nuevo, h);
+                break;
+            case 3:
+                nuevo = serieNilakantha();
+                h = historial(nuevo, h);
+                break;
+            default:
+                cout << "Opcion invalida. Por favor, seleccione una opcion valida." << endl;
+                break;
+        }
+        if (salir) {
+            break; // Salir del bucle si se selecciona la opción de salir
+        }
+    }
+    while (true);
+    return 0;
+}
+
 
 string monteCarlo(){
     cout << "---Metodo de Monte Carlo---" << endl;
@@ -60,7 +110,7 @@ string serieLeibniz(){
     sumapi = 0;
     double pi = 3.141592653589793;
 
-    cout << "Inserte un numero n: ";
+    cout << "Inserte un numero N: ";
     cin >> N;
     for (n=0; n<=N; n++){
         k = 1;
@@ -83,57 +133,48 @@ string serieLeibniz(){
     return nuevo;
 }
 
-void serieNilakantha (){
+string serieNilakantha (){
     cout << "---Serie de Nilakantha---" << endl;
+    int N, n;
+    double arriba = 1;
+    double abajo;
+    double suma = 0;
+    double aproxpi;
+    double pi = 3.141592653589793;
+
+
+    cout << "Inserte un valor N: ";
+    cin >> N;
+    for (n = 1; n <= N; n++){
+        for (int i = 0;i <= n; i++){
+            arriba = arriba * -1;
+        }
+        abajo = (2*n)*(2*n+1)*(2*n+2);
+        suma = suma + (arriba/abajo);
+    }
+
+    aproxpi = 3 + 4*suma;
+
+    cout << "Pi aproximado es: " << aproxpi << endl;
+
+    double error = pi - aproxpi;
+    if (error < 0){
+        error = -error;
+    }
+    double snp = 100 - ((error / pi) * 100);
+    cout << "Pi aproximado es: " << aproxpi << endl;
+    cout << "Su precision es: " << snp << "%" << endl;
+    cout << "" << endl;
+    string nuevo = "Serie de Nilakantha -- pi: " + std::to_string(aproxpi) + " precision: " + std::to_string(snp) + "%"; 
+    return nuevo;
+
+
 }
+
 
 string historial(string nuevo, string h){
     h = h + "\n" + nuevo;
     cout << h;
     cout << " " << endl << " " << endl;
     return h;
-}
-
-int main (){
-    string h = "Historial: ";
-    do {
-        int selector;
-        bool salir = false;
-        string nuevo;
-        cout << "---Bienvenido al experimento de la aproximacion de Pi---" << endl;
-        cout << "Seleccione un metodo para continuar: " << endl;
-        cout << "1. Metodo de Monte Carlo" << endl;
-        cout << "2. Serie de Leibniz" << endl;
-        cout << "3. Serie de Nilakantha" << endl;
-        cout << "0. Salir" << endl;
-        cin >> selector;
-        cout << " " << endl;
-
-        switch (selector)
-        {
-            case 0:
-                salir = true;
-                cout << "Saliendo del programa..." << endl;
-                break;
-            case 1:
-                nuevo = monteCarlo();
-                h = historial(nuevo, h);
-                break;
-            case 2:
-                nuevo = serieLeibniz();
-                h = historial(nuevo, h);
-                break;
-            case 3:
-                serieNilakantha();
-                break;
-            default:
-                cout << "Opcion invalida. Por favor, seleccione una opcion valida." << endl;
-                break;
-        }
-        if (salir) {
-            break; // Salir del bucle si se selecciona la opción de salir
-        }
-    }
-    while (true);
-    return 0;
 }
